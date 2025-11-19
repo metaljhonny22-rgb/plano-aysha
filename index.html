@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plano de Estudos - Lógica Policial</title>
+    <style>
+        /* --- GERAL --- */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f0f2f5;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        /* --- CONTAINER PRINCIPAL --- */
+        .container {
+            width: 100%;
+            max-width: 900px;
+            margin: 20px auto;
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+
+        /* --- CABEÇALHO --- */
+        .header {
+            background-color: #2c3e50; /* Cor escura, similar à logo */
+            color: #ffffff;
+            padding: 25px 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header .logo {
+            max-width: 150px;
+            margin-bottom: 15px;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 2.2em;
+            font-weight: 700;
+        }
+
+        .header .sub-info {
+            font-size: 1.1em;
+            font-weight: 400;
+            color: #bdc3c7; /* Cinza claro */
+            margin-top: 10px;
+        }
+        
+        .header .professor {
+            position: absolute;
+            bottom: 10px;
+            right: 20px;
+            font-size: 0.9em;
+            font-weight: 500;
+            color: #ecf0f1;
+            font-style: italic;
+        }
+
+        /* --- CONTEÚDO DO PLANO --- */
+        .plan-content {
+            padding: 30px;
+        }
+
+        .schedule {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+        }
+
+        .schedule th,
+        .schedule td {
+            border: 1px solid #dfe4ea;
+            padding: 15px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        .schedule th {
+            background-color: #f4f6f8;
+            font-size: 1.1em;
+            font-weight: 600;
+            width: 150px; /* Largura fixa para os dias */
+        }
+
+        .schedule td ul {
+            list-style-type: none;
+            padding-left: 0;
+            margin: 0;
+        }
+
+        .schedule td li {
+            margin-bottom: 15px;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        /* Ícones simples para os blocos */
+        .schedule td li::before {
+            content: '📚';
+            position: absolute;
+            left: 0;
+            top: 0;
+            font-size: 1.1em;
+        }
+        
+        .schedule td li.interval::before {
+            content: '☕️';
+        }
+        
+        .schedule td li.revision::before {
+            content: '🔄';
+        }
+        
+        .schedule td li.simulado::before {
+            content: '📝';
+        }
+
+        .schedule td strong {
+            font-weight: 600;
+            color: #2c3e50;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .schedule td span {
+            font-size: 0.95em;
+            color: #555;
+            display: block;
+        }
+
+        /* --- RESUMO DE HORAS --- */
+        .summary {
+            background-color: #f9fafb;
+            padding: 25px 30px;
+            border-radius: 8px;
+            border: 1px solid #e1e5e9;
+        }
+
+        .summary h2 {
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 5px;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .summary-item {
+            font-size: 1.1em;
+        }
+
+        .summary-item .subject {
+            font-weight: 600;
+        }
+
+        .summary-item .hours {
+            font-weight: 400;
+            color: #555;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header class="header">
+            <img src="logo_melhorada.png" alt="Logo Lógica Policial" class="logo">
+            <h1>PLANO DE ESTUDOS SEMANAL</h1>
+            <div class="sub-info">
+                <strong>Aluno(a):</strong> Aysha Neves <br>
+                <strong>Disponibilidade:</strong> 08 Horas diárias (segunda a domingo)
+            </div>
+            <span class="professor">Professor Jhonny Reis</span>
+        </header>
+
+        <main class="plan-content">
+            <table class="schedule">
+                <!-- SEGUNDA-FEIRA -->
+                <tr>
+                    <th>Segunda-feira</th>
+                    <td>
+                        <ul>
+                            <li>
+                                <strong>1º Legislação Especial (2 horas)</strong>
+                                <span>1ª Hora: 30 min de aula teórica + 30 min de exercícios</span>
+                                <span>2ª Hora: 30 min de aula teórica + 30 min de exercícios</span>
+                            </li>
+                            <li class="interval">
+                                <strong>Intervalo (15 min)</strong>
+                                <span>Banheiro / beber água</span>
+                            </li>
+                            <li>
+                                <strong>2º Legislação Especial (2 horas)</strong>
+                                <span>3ª Hora: 30 min de aula teórica + 30 min de exercícios</span>
+                                <span>4ª Hora: 30 min de aula teórica + 30 min de exercícios</span>
+                            </li>
+                            <li class="interval">
+                                <strong>Descanso (1 hora)</strong>
+                                <span>Almoço / café / lanche / banheiro</span>
+                            </li>
+                            <li>
+                                <strong>3º Noções de Direito (2 horas)</strong>
+                                <span>1ª Hora: 30 min de aula teórica + 30 min de exercícios</span>
+                                <span>2ª Hora: 30 min de aula teórica + 30 min de exercícios</span>
+                            </li>
+                            <li class="interval">
+                                <strong>Intervalo (15 min)</strong>
+                                <span>Banheiro / beber água</span>
+                            </li>
+                            <li>
+                                <strong>4º Informática (2 horas)</strong>
+                                <span>1ª Hora: 30 min de aula teórica + 30 min de exercícios</span>
+                                <span>2ª Hora: 30 min de aula teórica + 30 min de exercícios</span>
+                            </li>
+                            <li class="revision">
+                                <strong>Antes de dormir: Flashcards (30 min)</strong>
+                                <span>Revisar os principais pontos do dia usando flashcards.</span>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <!-- TERÇA-FEIRA -->
+                <tr>
+                    <th>Terça-feira</th>
+                    <td>
+                        <ul>
+                            <li>
+                                <strong>1º Português (2 horas)</strong>
+                                <span>1ª Hora: 30 min de aula teórica + 30 min de exercícios</span>
+                                <span>2ª Hora: 30 min de aula teórica + 30 min de exercícios</span>
+                            </li>
+                            <li class="interval">
+                                <strong>Intervalo (15 min)</strong>
+                                <span>Banheiro / beber água</span>
+                            </li>
+                            <li>
+                                <strong>2º Direitos Humanos (2 horas)</strong>
+                                <span>1ª Hora: 30 min de aula teórica + 30 min de exercícios</span>
+                                <span>2ª Hora: 30 min de aula teórica + 30 min de exercícios</span>
+                            </li>
+                            <li class="interval">
+                                <strong>Descanso (1 hora)</strong>
+                                <span>Almoço / café / lanche / banheiro</span>
+                            </li>
+                            <li>
+                                <strong>3º Noções de Direito (2 horas)</strong>
+                                <span>1ª Hora: 30 min de aula teórica + 30 min de exercícios</span>
+                                <span>2ª Hora: 30 min de aula teórica + 30 min de exercícios</span>
+                            </li>
+                            <li class="interval">
+                                <strong>Intervalo (15 min)</strong>
+                                <span>Banheiro / beber água</span>
+                            </li>
+                            <li>
+                                <strong>4º Legislação Especial (2 horas)</strong>
+                                <span>1ª Hora: 30 min de aula teórica + 30 min de exercícios</span>
+                                <span>2ª Hora: 30 min de aula teórica + 30 min de exercícios</span>
+                            </li>
+                            <li class="revision">
+                                <strong>Antes de dormir: Flashcards (30 min)</strong>
+                                <span>Revisar conteúdos trabalhados ao longo do dia.</span>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <!-- QUARTA-FEIRA -->
+                <tr>
+                    <th>Quarta-feira</th>
+                    <td>
+                        <ul>
+                            <li>
+                                <strong>1º Noções de Direito (2 horas)</strong>
+                                <span>1ª Hora: 30 min de aula teórica + 30 min de exercícios</span>
+                                <span>2ª Hora: 30 min de aula teórica + 30 min de exercícios</span>
+                            </li>
+                            <li class="interval">
+                                <strong>Intervalo (15 min)</strong>
+                                <span>Banheiro / beber água</span>
+                            </li>
+                            <li>
+                                <strong>2º Legislação Especial (2 horas)</strong>
+                                <span>1ª Hora: 30 min de aula teórica + 30 min de exercícios</span>
+                                <span>2ª Hora: 30 min de aula teórica + 30 min de exercícios</span>
+                            </li>
+                            <li class="interval">
+                                <strong>Descanso (1 hora)</strong>
+                                <span>Almoço / café / lanche / banheiro</span>
+                            </li>
+                            <li>
+                                <strong>3º Legislação Especial (2 horas)</strong>
+                                <span>1ª Hora: 30 min de aula teórica + 30 min de exercícios</span>
+                                <span>2ª Hora: 30 min de aula teórica + 30 min de exercícios</span>
+                            </li>
+                            <li class="interval">
+                                <strong>Intervalo (15 min)</strong>
+                                <span>Banheiro / beber água</span>
+                            </li>
+                            <li>
+                                <strong>4º Raciocínio Lógico (2 horas)</strong>
+                                <span>1ª Hora: 30 min de aula teórica + 30 min de exercícios</span>
+                                <span>2ª Hora: 30 min de aula teórica + 30 min de exercícios</span>
+                            </li>
+                            <li class="revision">
+                                <strong>Antes de dormir: Flashcards (30 min)</strong>
+                                <span>Revisar fórmulas, conceitos e questões de raciocínio lógico.</span>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <!-- QUINTA-FEIRA -->
+                <tr>
+                    <th>Quinta-feira</th>
+                    <td>
+                        <ul>
+                            <li>
+                                <strong>1º Português (2 horas)</strong>
+                                <span>1ª Hora: 30 min de aula teórica + 30 min de exercícios</span>
+                                <span>2ª Hora: 30 min de aula teórica + 30 min de exercícios</span>
+                            </li>
+                            <li class="interval">
+                                <strong>Intervalo (15 min)</strong>
+                                <span>Banheiro / beber água</span>
+                            </li>
+                            <li>
+                                <strong>2º Direitos Humanos (2 horas)</strong>
+                                <span>1ª Hora: 30 min de aula teórica + 30 min de exercícios</span>
+                                <span>2ª Hora: 30 min de aula teórica + 30 min de exercícios</span>
+                            </li>
+                            <li class="interval">
+                                <strong>Descanso (1 hora)</strong>
+                                <span>Almoço / café / lanche / banheiro</span>
+                            </li>
+                            <li>
+                                <strong>3º Legislação Especial (2 horas)</strong>
+                                <span>1ª Hora: 30 min de aula teórica + 30 min de exercícios</span>
+                                <span>2ª Hora: 30 min de aula teórica + 30 min de exercícios</span>
+                            </li>
+                            <li class="interval">
+                                <strong>Intervalo (15 min)</strong>
+                                <span>Banheiro / beber água</span>
+                            </li>
+                            <li>
+                                <strong>4º Noções de Direito (1 hora)</strong>
+                                <span>Bloco único: 30 min de aula teórica + 30 min de exercícios</span>
+                            </li>
+                            <li class="interval">
+                                <strong>Intervalo (15 min)</strong>
+                                <span>Banheiro / beber água</span>
+                            </li>
+                            <li>
+                                <strong>5º Informática (1 hora)</strong>
+                                <span>Bloco único: 30 min de aula teórica + 30 min de exercícios</span>
+                            </li>
+                            <li class="revision">
+                                <strong>Antes de dormir: Flashcards (30 min)</strong>
+                                <span>Revisar comandos, atalhos e conceitos de informática.</span>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <!-- SEXTA-FEIRA -->
+                <tr>
+                    <th>Sexta-feira</th>
+                    <td>
+                        <ul>
+                            <li>
+                                <strong>1º Redação (2 horas)</strong>
+                                <span>2 horas de teoria de redação (estrutura, repertório e análise de temas).</span>
+                            </li>
+                            <li class="interval">
+                                <strong>Intervalo (15 min)</strong>
+                                <span>Banheiro / beber água</span>
+                            </li>
+                            <li>
+                                <strong>2º Português (2 horas)</strong>
+                                <span>1ª Hora: 30 min de aula teórica + 30 min de exercícios</span>
+                                <span>2ª Hora: 30 min de aula teórica + 30 min de exercícios</span>
+                            </li>
+                            <li class="interval">
+                                <strong>Descanso (1 hora)</strong>
+                                <span>Almoço / café / lanche / banheiro</span>
+                            </li>
+                            <li>
+                                <strong>3º Legislação Especial (2 horas)</strong>
+                                <span>1ª Hora: 30 min de aula teórica + 30 min de exercícios</span>
+                                <span>2ª Hora: 30 min de aula teórica + 30 min de exercícios</span>
+                            </li>
+                            <li class="interval">
+                                <strong>Intervalo (15 min)</strong>
+                                <span>Banheiro / beber água</span>
+                            </li>
+                            <li>
+                                <strong>4º Direitos Humanos (1 hora)</strong>
+                                <span>Bloco único: 30 min de aula teórica + 30 min de exercícios</span>
+                            </li>
+                            <li class="interval">
+                                <strong>Intervalo (15 min)</strong>
+                                <span>Banheiro / beber água</span>
+                            </li>
+                            <li>
+                                <strong>5º Noções de Direito (1 hora)</strong>
+                                <span>Bloco único: 30 min de aula teórica + 30 min de exercícios</span>
+                            </li>
+                            <li class="revision">
+                                <strong>Antes de dormir: Flashcards (30 min)</strong>
+                                <span>Revisar redação, português e pontos de legislação vistos no dia.</span>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <!-- SÁBADO -->
+                <tr>
+                    <th>Sábado</th>
+                    <td>
+                        <ul>
+                            <li class="simulado">
+                                <strong>1º Simulado com Redação (4 horas)</strong>
+                                <span>Aplicar simulado completo com prova de redação.</span>
+                            </li>
+                            <li class="interval">
+                                <strong>Descanso (1 hora)</strong>
+                                <span>Almoço / café / lanche / banheiro</span>
+                            </li>
+                            <li class="simulado">
+                                <strong>2º Correção do Simulado (2 horas)</strong>
+                                <span>Corrigir todas as questões e a redação, anotando erros e pontos de atenção.</span>
+                            </li>
+                            <li class="interval">
+                                <strong>Intervalo (15 min)</strong>
+                                <span>Banheiro / beber água</span>
+                            </li>
+                            <li class="revision">
+                                <strong>3º Revisão da Semana (2 horas)</strong>
+                                <span>Revisar os principais conteúdos estudados ao longo da semana.</span>
+                            </li>
+                            <li class="revision">
+                                <strong>Antes de dormir: Flashcards (30 min)</strong>
+                                <span>Reforçar os conteúdos mais cobrados com flashcards.</span>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <!-- DOMINGO -->
+                <tr>
+                    <th>Domingo</th>
+                    <td>
+                        <ul>
+                            <li class="revision">
+                                <strong>1º Exercícios (2 horas)</strong>
+                                <span>Refazer todos os exercícios do banco de questões que errou na semana.</span>
+                            </li>
+                            <li class="interval">
+                                <strong>Intervalo (15 min)</strong>
+                                <span>Banheiro / beber água</span>
+                            </li>
+                            <li class="revision">
+                                <strong>2º Exercícios (2 horas)</strong>
+                                <span>Continuar refazendo os exercícios que geraram mais dificuldade.</span>
+                            </li>
+                            <li class="interval">
+                                <strong>Descanso (1 hora)</strong>
+                                <span>Almoço / café / lanche / banheiro</span>
+                            </li>
+                            <li class="revision">
+                                <strong>3º Resumo + Mapa Mental (2 horas)</strong>
+                                <span>Escrever resumo de todo o aprendizado da semana e iniciar mapas mentais.</span>
+                            </li>
+                            <li class="interval">
+                                <strong>Intervalo (15 min)</strong>
+                                <span>Banheiro / beber água</span>
+                            </li>
+                            <li class="revision">
+                                <strong>4º Resumo + Mapa Mental (2 horas)</strong>
+                                <span>Finalizar resumos e mapas mentais dos conteúdos principais.</span>
+                            </li>
+                            <li class="revision">
+                                <strong>Antes de dormir: Flashcards (30 min)</strong>
+                                <span>Revisar os pontos mais importantes da semana com flashcards.</span>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </table>
+
+            <div class="summary">
+                <h2>Total de Horas por Matéria na Semana:</h2>
+                <div class="summary-grid">
+                    <div class="summary-item">
+                        <span class="subject">Legislação Especial:</span>
+                        <span class="hours">12 Horas</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="subject">Português:</span>
+                        <span class="hours">06 Horas</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="subject">Direitos Humanos:</span>
+                        <span class="hours">05 Horas</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="subject">Noções de Direito:</span>
+                        <span class="hours">06 Horas</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="subject">Raciocínio Lógico:</span>
+                        <span class="hours">02 Horas</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="subject">Informática:</span>
+                        <span class="hours">03 Horas</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="subject">Redação:</span>
+                        <span class="hours">02 Horas</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+</body>
+</html>
